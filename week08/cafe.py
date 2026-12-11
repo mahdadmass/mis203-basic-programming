@@ -1,27 +1,28 @@
-CATEGORİES = ("cofee", "tea" ,"food")
+CATEGORIES = ("coffee", "tea", "food")
 
-class Menuİtem:
+
+class MenuItem:
     def __init__(self, code, name, category, price, stock):
-        self.code = code
+        self.code = code.upper()
         self.name = name
         self.category = category
-        self.price = price
-        self.stock = stock
+        self.price = float(price)
+        self.stock = int(stock)
 
     def can_sell(self, quantity):
         return 1 <= quantity <= self.stock
 
     def sell(self, quantity):
         if self.can_sell(quantity):
-          self.stock -= 1
-          return True
+            self.stock -= quantity
+            return True
         return False
 
     def to_line(self):
         return f"{self.code}|{self.name}|{self.category}|{self.price:.2f}|{self.stock}"
 
     def __str__(self):
-        return f"{self.code:<4} {self.name:<14} {self.category:<9} {self.price:6.2f} TRY ({self.stock} left)"
+        return f"{self.code:<4} {self.name:<14} {self.category:<9} {self.price:6.2f} TRY  ({self.stock} left)"
 
 
 class Order:
@@ -30,10 +31,10 @@ class Order:
         self.customer = customer
         self.lines = []
 
-    def add(self,item, quantity):
+    def add(self, item, quantity):
         if item.sell(quantity):
-          self.lines.append((item.code, item.name,quantity, item.price * quantity))
-          return True
+            self.lines.append((item.code, item.name, quantity, item.price * quantity))
+            return True
         return False
 
     def subtotal(self):
@@ -59,4 +60,4 @@ class Order:
         text.append(f"Subtotal: {self.subtotal():.2f} TRY")
         text.append(f"Discount: {self.discount():.2f} TRY")
         text.append(f"Total: {self.total():.2f} TRY")
-        return "\n".join(text)  
+        return "\n".join(text)
